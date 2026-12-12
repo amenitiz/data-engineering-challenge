@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.pyc
+*.pyw
+*.egg-info/
+.env
+*.env
+
+# Data files
+*.csv
+places_output.csv
+
+# Jupyter
+.ipynb_checkpoints/
