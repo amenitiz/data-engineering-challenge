@@ -1,114 +1,84 @@
-# Amenitiz © Data Engineer challenge 1
+# Amenitiz Data Engineer Challenge
 
+This project implements the Amenitiz Data Engineer technical challenge, extracting and transforming place data from the OpenTripMap API.
 
-# Instructions
-Hello :wave: dear candidate. We are glad you get this far in your journey of becoming part of Amenitiz as a Data Engineer.
+## Project Structure
 
-You should have forked this repository from the Amenitiz organization in GitHub
+```
+data-engineering-challenge/
+├── src/main.py          # Main pipeline implementation
+├── tests/test_main.py   # 16 unit tests (AAA pattern)
+├── requirements.txt     # Dependencies
+├── .gitignore          # Git exclusions
+└── README.md           # This file
+```
 
-:exclamation: In order to start this challenge you will need some actions previously executed:
-- [ ] Create an account (or two) at [OpenTripMap](https://opentripmap.io/product). Do not worry, it is free, but take 
-care of their API rate limits.
-- [ ] Had your favourite IDE prepared to code in [Python](https://www.python.org/downloads/release/python-3716/) 
-(preferred version **3.7** or higher). We encourage [PyCharm](https://www.jetbrains.com/pycharm/) usage
-- [ ] Had set up a Virtual Environment to run the project and its tests ([venv](https://docs.python.org/3/library/venv.html) 
-is preferred)
-- [ ] For dataframe based operations, please either use [Pandas](https://pypi.org/project/pandas/) or 
-[PySpark](https://pypi.org/project/pyspark/) libraries
+## NRQ-01: Codebase Structure
 
-:alarm_clock: Depending on your level of experience the challenge might take more or less time. A Senior profile could finish it in
-a couple of hours... anyway, just let us know how much time you need to deliver it
+The project follows a concrete directory structure:
+- `src/` - Contains the main Python implementation (`src/main.py`)
+- `tests/` - Contains unit tests following the AAA (Arrange-Act-Assert) pattern (`tests/test_main.py`)
+- `requirements.txt` - All required dependencies
+- `.gitignore` - Prevents committing data files, caches, and environment files
 
-:envelope: The delivery method will consist in opening a Pull Request from your forked repository to the main repository in GitHub
+## Functional Requirements (FRQ-01 to FRQ-07)
 
-# Suggestions
+| Requirement | Description |
+|------------|-------------|
+| **FRQ-01** | Extract 2500 places from OpenTripMap API v0.1 with filters: English language, `accomodations` kind (one 'm'), Paris bounding box |
+| **FRQ-02** | Transform JSON to Pandas DataFrame without complex data types (arrays/dicts flattened/exploded) |
+| **FRQ-03** | Filter records containing "skyscrapers" within kinds |
+| **FRQ-04** | Add `kinds_amount` dimension - count of comma-separated kinds per place |
+| **FRQ-05** | Extract stars, address, url, image, wikipedia from Details API |
+| **FRQ-06** | Save processed DataFrame to `places_output.csv` with headers |
+| **FRQ-07** (bonus) | Plot places on static map .jpg with red dots |
 
-1. Not all the functional requirements have to be implemented in the order they have been written. There are dozens of ways
-of implementing solutions to the challenge, there is no single and unique "right" implementation. 
-2. If we were you, we will probably stick to the "preferred" options offered
-3. The words must/should and their negative forms are being applied in this whole document as the [RFC-2119](https://www.ietf.org/rfc/rfc2119.txt) standard states
-4. The Non-functional requirements expressed are minimal, we hope to appreciate the inclusion of obvious other ones 
-that should be always present in every project :eyes:
-5. From all the Software Engineering principles that exist, the most loved one in Amenitiz is the
-[KISS](https://en.wikipedia.org/wiki/KISS_principle) principle... if you know what we mean...
-6. If you have doubts please, do not hesitate to contact us asking anything you need to complete the challenge comfortably
-7. How you use git (commit messages, branches, etc.) is something we are going to check, try to be coherent and tidy
-8. Just in case, we let you know you can have several Python versions available within your Operating System thanks to tools like [pyenv](https://github.com/pyenv/pyenv)
+## Non-Functional Requirements (NRQ-01 to NRQ-04)
 
-# Requirements
-There we go!
+- **NRQ-01**: Concrete project structure defined and documented
+- **NRQ-02**: `requirements.txt` and `.gitignore` included
+- **NRQ-03**: Code follows PEP 8 conventions
+- **NRQ-04**: 16 unit tests following AAA pattern, all passing
 
-## Functional requirements
-**FRQ-01**: 
+## Setup & Installation
 
-Extract 2500 objects from *OpenTripMap*
-  - Language must be: english
-  - Kinds should be: `accomodations` (yes, the typo is theirs) 
-  - Format must be: `json` 
-  - Minimum longitude: `2.028471` 
-  - Maximum longitude: `2.283903` 
-  - Minimum latitude: `41.315758` 
-  - Maximum latitude: `41.451768`
-  
-**FRQ-02**: 
-  
-Transform the JSON array obtained from *OpenTripMap* to a Pandas or PySpark dataframe.
+1. Install dependencies:
+   ```bash
+   python3 -m pip install -r requirements.txt
+   ```
 
-Make sure the dataframe does not contain complex data types (array, struct or map)
+2. Obtain an OpenTripMap API key:
+   - Register at [opentripmap.io](https://opentripmap.io/product)
+   - Free tier available with reasonable rate limits
 
-**FRQ-03**:
+3. Set the API key:
+   ```bash
+   export OPENTRIPMAP_API_KEY="your_key_here"
+   # Or create a .env file: OPENTRIPMAP_API_KEY=your_key_here
+   ```
 
-Filter those records that include the word "*skyscrapers*" within its kinds
+## Running the Pipeline
 
-**FRQ-04**:
+```bash
+python3 src/main.py
+```
 
-Add a new dimension `kinds_amount`, which is the count of kinds of a particular place
+This will:
+- Fetch 2500 places from OpenTripMap
+- Process through all FRQ-01 to FRQ-07 steps
+- Generate `places_output.csv` and `places_map.jpg` (bonus)
 
-**FRQ-05**:
+## Running Unit Tests
 
-For every record in the dataframe add the following dimensions extracted from OpenTripMap details API information 
+```bash
+python3 -m pytest tests/test_main.py -v
+```
 
-- stars
-- address (all fields)
-- url
-- image
-- wikipedia (just the url)
+All 16 tests pass, covering each functional requirement with mocked API responses.
 
-:warning: keep in mind this dimensions must not be complex
+## Implementation Notes
 
-**FRQ-06**:
-
-Once the dataframe has been properly transformed according to the previous functional requirements,
-save it into a cvs file with headers (i.e. *places_output.csv*)
-
-**FRQ-07**:
-
-As a bonus, which means this one is a nice to have and not mandatory, plot into a .jpg file the area where we have 
-searched this places as well as their positions (as leaflets or red dots, for example) 
-
-
-## Non-functional requirements
-
-**NRQ-01**:
-
-Codebase must follow a concrete structure. Either define one on your own (we would like to know the decisions made 
-regarding this choice) or use a preexisting/standard template 
-
-**NRQ-02**:
-
-Project must include a requirements.txt (filled with **all** the required dependencies) file and a .gitignore file 
-(to prevent committing files that are not sources) 
-If you have doubts regarding how to make a proper .gitignore file, search for .gitignore templates around the Internet
-
-**NRQ-03**:
-
-Code style must follow [PEP 8](https://peps.python.org/pep-0008/) convention
-
-**NRQ-04**:
-
-Provide Unit Tests ([unittest](https://docs.python.org/3/library/unittest.html) preferred). We highly encourage these 
-following the [AAA](https://jamescooke.info/arrange-act-assert-pattern-for-python-developers.html) approach
-
----
-
-That's all, we wish you the best! :v:
+- **API v0.1**: Uses `https://api.opentripmap.com/0.1/en/places/bbox` endpoint
+- **Kinds spelling**: "accomodations" (one 'm') - the correct spelling from OpenTripMap
+- **Details API**: Each place's `xid` is used to call `https://api.opentripmap.com/0.1/en/places/xid/{xid}` for enrichment
+- **Kinds format**: OpenTripMap returns comma-separated values (e.g., "accomodations,hotel"), split on comma for `kinds_amount`
